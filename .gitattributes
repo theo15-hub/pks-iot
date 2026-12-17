@@ -1,0 +1,8 @@
+# Pastikan file yang dibaca di dalam kontainer Linux selalu memakai akhir baris LF (bukan CRLF Windows)
+*.sh        text eol=lf
+*.flux      text eol=lf
+*.conf      text eol=lf
+Dockerfile  text eol=lf
+*.py        text eol=lf
+*.json      text eol=lf
+*.yml       text eol=lf

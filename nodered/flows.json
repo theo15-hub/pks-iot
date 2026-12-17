@@ -1,0 +1,1427 @@
+[
+  {
+    "id": "broker",
+    "type": "mqtt-broker",
+    "name": "Mosquitto",
+    "broker": "mosquitto",
+    "port": "1883",
+    "clientid": "nodered-pks",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willPayload": "",
+    "willMsg": {},
+    "userProps": "",
+    "sessionExpiry": ""
+  },
+  {
+    "id": "cfg_ui_base",
+    "type": "ui_base",
+    "theme": {
+      "name": "theme-light",
+      "lightTheme": {
+        "default": "#0094CE",
+        "baseColor": "#0094CE",
+        "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,sans-serif",
+        "edited": false,
+        "reset": false
+      },
+      "darkTheme": {
+        "default": "#097479",
+        "baseColor": "#097479",
+        "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,sans-serif",
+        "edited": false,
+        "reset": false
+      },
+      "customTheme": {
+        "name": "Untitled Theme 1",
+        "default": "#4B7930",
+        "baseColor": "#4B7930",
+        "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,sans-serif"
+      },
+      "themeState": {
+        "base-color": {
+          "default": "#0094CE",
+          "value": "#0094CE",
+          "edited": false
+        },
+        "page-titlebar-backgroundColor": {
+          "value": "#0094CE",
+          "edited": false
+        },
+        "page-backgroundColor": {
+          "value": "#fafafa",
+          "edited": false
+        },
+        "page-sidebar-backgroundColor": {
+          "value": "#ffffff",
+          "edited": false
+        },
+        "group-textColor": {
+          "value": "#1bbfff",
+          "edited": false
+        },
+        "group-borderColor": {
+          "value": "#ffffff",
+          "edited": false
+        },
+        "group-backgroundColor": {
+          "value": "#ffffff",
+          "edited": false
+        },
+        "widget-textColor": {
+          "value": "#111111",
+          "edited": false
+        },
+        "widget-backgroundColor": {
+          "value": "#0094ce",
+          "edited": false
+        },
+        "widget-borderColor": {
+          "value": "#ffffff",
+          "edited": false
+        },
+        "base-font": {
+          "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,sans-serif"
+        }
+      },
+      "angularTheme": {
+        "primary": "indigo",
+        "accents": "blue",
+        "warn": "red",
+        "background": "grey",
+        "palette": "light"
+      }
+    },
+    "site": {
+      "name": "PKS Monitoring",
+      "hideToolbar": "false",
+      "allowSwipe": "false",
+      "lockMenu": "false",
+      "allowTempTheme": "true",
+      "dateFormat": "DD/MM/YYYY",
+      "sizes": {
+        "sx": 48,
+        "sy": 48,
+        "gx": 6,
+        "gy": 6,
+        "cx": 6,
+        "cy": 6,
+        "px": 0,
+        "py": 0
+      }
+    }
+  },
+  {
+    "id": "cfg_ui_tab",
+    "type": "ui_tab",
+    "name": "PKS Monitoring",
+    "icon": "dashboard",
+    "disabled": false,
+    "hidden": false
+  },
+  {
+    "id": "g_trend",
+    "type": "ui_group",
+    "name": "Tren sensor (real-time)",
+    "tab": "cfg_ui_tab",
+    "order": 1,
+    "disp": true,
+    "width": "12",
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "g_gauge",
+    "type": "ui_group",
+    "name": "Nilai terkini",
+    "tab": "cfg_ui_tab",
+    "order": 2,
+    "disp": true,
+    "width": "12",
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "g_dev",
+    "type": "ui_group",
+    "name": "Status perangkat (online/offline)",
+    "tab": "cfg_ui_tab",
+    "order": 3,
+    "disp": true,
+    "width": "6",
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "g_act",
+    "type": "ui_group",
+    "name": "Status aktuator virtual",
+    "tab": "cfg_ui_tab",
+    "order": 4,
+    "disp": true,
+    "width": "6",
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "g_alert",
+    "type": "ui_group",
+    "name": "Alert terbaru",
+    "tab": "cfg_ui_tab",
+    "order": 5,
+    "disp": true,
+    "width": "12",
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "g_ctrl",
+    "type": "ui_group",
+    "name": "Kontrol manual aktuator",
+    "tab": "cfg_ui_tab",
+    "order": 6,
+    "disp": true,
+    "width": "12",
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "tab_pks",
+    "type": "tab",
+    "label": "PKS Monitoring",
+    "disabled": false,
+    "info": "Flow utama: ingest MQTT, dashboard, aturan, aktuator virtual"
+  },
+  {
+    "id": "c1",
+    "type": "comment",
+    "name": "Flow 1 - MQTT sensor -> chart, gauge, status perangkat, mesin aturan",
+    "info": "",
+    "wires": [],
+    "z": "tab_pks",
+    "x": 330,
+    "y": 20
+  },
+  {
+    "id": "in_sensor",
+    "type": "mqtt in",
+    "name": "pks/+/+/+",
+    "topic": "pks/+/+/+",
+    "qos": "1",
+    "datatype": "json",
+    "broker": "broker",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "wires": [
+      [
+        "f_route"
+      ]
+    ],
+    "z": "tab_pks",
+    "x": 130,
+    "y": 80
+  },
+  {
+    "id": "f_route",
+    "type": "function",
+    "name": "Parse + route",
+    "func": "// Parse payload sensor, catat last-seen, lalu sebar ke chart, gauge, dan mesin aturan\nconst DEVICES = [\"temp-01\", \"temp-02\", \"press-01\", \"press-02\", \"weight-01\", \"weight-02\", \"level-01\", \"level-02\"];\nconst TYPES = ['temperature', 'pressure', 'weight', 'level'];\nlet p = msg.payload;\nif (typeof p === 'string') { try { p = JSON.parse(p); } catch (e) { return null; } }\nif (!p || typeof p.value !== 'number' || !p.device_id) { return null; }\nconst parts = msg.topic.split('/');\nconst sensor = parts[3];\nconst seen = flow.get('lastSeen') || {};\nseen[p.device_id] = { ts: Date.now(), sensor: sensor, location: parts[1], value: p.value, unit: p.unit };\nflow.set('lastSeen', seen);\nconst out = new Array(13).fill(null);\nconst ti = TYPES.indexOf(sensor);\nif (ti >= 0) { out[ti] = { topic: p.device_id, payload: p.value }; }\nconst di = DEVICES.indexOf(p.device_id);\nif (di >= 0) { out[4 + di] = { topic: p.device_id, payload: p.value }; }\nout[12] = { payload: { device_id: p.device_id, sensor: sensor, location: parts[1], value: p.value, unit: p.unit, ts: p.timestamp } };\nreturn out;\n",
+    "outputs": 13,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "wires": [
+      [
+        "chart_temperature"
+      ],
+      [
+        "chart_pressure"
+      ],
+      [
+        "chart_weight"
+      ],
+      [
+        "chart_level"
+      ],
+      [
+        "gauge_temp-01"
+      ],
+      [
+        "gauge_temp-02"
+      ],
+      [
+        "gauge_press-01"
+      ],
+      [
+        "gauge_press-02"
+      ],
+      [
+        "gauge_weight-01"
+      ],
+      [
+        "gauge_weight-02"
+      ],
+      [
+        "gauge_level-01"
+      ],
+      [
+        "gauge_level-02"
+      ],
+      [
+        "f_rules"
+      ]
+    ],
+    "z": "tab_pks",
+    "x": 340,
+    "y": 80
+  },
+  {
+    "id": "chart_temperature",
+    "type": "ui_chart",
+    "name": "Suhu sterilizer (°C)",
+    "group": "g_trend",
+    "order": 1,
+    "width": 6,
+    "height": 5,
+    "label": "Suhu sterilizer (°C)",
+    "chartType": "line",
+    "legend": "true",
+    "xformat": "HH:mm:ss",
+    "interpolate": "linear",
+    "nodata": "Menunggu data...",
+    "dot": false,
+    "ymin": "100",
+    "ymax": "150",
+    "removeOlder": 15,
+    "removeOlderPoints": "",
+    "removeOlderUnit": "60",
+    "cutout": 0,
+    "useOneColor": false,
+    "useUTC": false,
+    "colors": [
+      "#1f77b4",
+      "#ff7f0e",
+      "#2ca02c",
+      "#d62728",
+      "#9467bd",
+      "#8c564b",
+      "#e377c2",
+      "#7f7f7f",
+      "#bcbd22",
+      "#17becf"
+    ],
+    "outputs": 1,
+    "useDifferentColor": false,
+    "className": "",
+    "wires": [
+      []
+    ],
+    "z": "tab_pks",
+    "x": 640,
+    "y": 80
+  },
+  {
+    "id": "chart_pressure",
+    "type": "ui_chart",
+    "name": "Tekanan sterilizer (bar)",
+    "group": "g_trend",
+    "order": 2,
+    "width": 6,
+    "height": 5,
+    "label": "Tekanan sterilizer (bar)",
+    "chartType": "line",
+    "legend": "true",
+    "xformat": "HH:mm:ss",
+    "interpolate": "linear",
+    "nodata": "Menunggu data...",
+    "dot": false,
+    "ymin": "1",
+    "ymax": "4",
+    "removeOlder": 15,
+    "removeOlderPoints": "",
+    "removeOlderUnit": "60",
+    "cutout": 0,
+    "useOneColor": false,
+    "useUTC": false,
+    "colors": [
+      "#1f77b4",
+      "#ff7f0e",
+      "#2ca02c",
+      "#d62728",
+      "#9467bd",
+      "#8c564b",
+      "#e377c2",
+      "#7f7f7f",
+      "#bcbd22",
+      "#17becf"
+    ],
+    "outputs": 1,
+    "useDifferentColor": false,
+    "className": "",
+    "wires": [
+      []
+    ],
+    "z": "tab_pks",
+    "x": 640,
+    "y": 130
+  },
+  {
+    "id": "chart_weight",
+    "type": "ui_chart",
+    "name": "Berat TBS conveyor (kg)",
+    "group": "g_trend",
+    "order": 3,
+    "width": 6,
+    "height": 5,
+    "label": "Berat TBS conveyor (kg)",
+    "chartType": "line",
+    "legend": "true",
+    "xformat": "HH:mm:ss",
+    "interpolate": "linear",
+    "nodata": "Menunggu data...",
+    "dot": false,
+    "ymin": "0",
+    "ymax": "3500",
+    "removeOlder": 15,
+    "removeOlderPoints": "",
+    "removeOlderUnit": "60",
+    "cutout": 0,
+    "useOneColor": false,
+    "useUTC": false,
+    "colors": [
+      "#1f77b4",
+      "#ff7f0e",
+      "#2ca02c",
+      "#d62728",
+      "#9467bd",
+      "#8c564b",
+      "#e377c2",
+      "#7f7f7f",
+      "#bcbd22",
+      "#17becf"
+    ],
+    "outputs": 1,
+    "useDifferentColor": false,
+    "className": "",
+    "wires": [
+      []
+    ],
+    "z": "tab_pks",
+    "x": 640,
+    "y": 180
+  },
+  {
+    "id": "chart_level",
+    "type": "ui_chart",
+    "name": "Level tangki CPO (%)",
+    "group": "g_trend",
+    "order": 4,
+    "width": 6,
+    "height": 5,
+    "label": "Level tangki CPO (%)",
+    "chartType": "line",
+    "legend": "true",
+    "xformat": "HH:mm:ss",
+    "interpolate": "linear",
+    "nodata": "Menunggu data...",
+    "dot": false,
+    "ymin": "0",
+    "ymax": "100",
+    "removeOlder": 15,
+    "removeOlderPoints": "",
+    "removeOlderUnit": "60",
+    "cutout": 0,
+    "useOneColor": false,
+    "useUTC": false,
+    "colors": [
+      "#1f77b4",
+      "#ff7f0e",
+      "#2ca02c",
+      "#d62728",
+      "#9467bd",
+      "#8c564b",
+      "#e377c2",
+      "#7f7f7f",
+      "#bcbd22",
+      "#17becf"
+    ],
+    "outputs": 1,
+    "useDifferentColor": false,
+    "className": "",
+    "wires": [
+      []
+    ],
+    "z": "tab_pks",
+    "x": 640,
+    "y": 230
+  },
+  {
+    "id": "gauge_temp-01",
+    "type": "ui_gauge",
+    "name": "temp-01",
+    "group": "g_gauge",
+    "order": 5,
+    "width": 3,
+    "height": 3,
+    "gtype": "gage",
+    "title": "temp-01",
+    "label": "°C",
+    "format": "{{value | number:1}}",
+    "min": 100,
+    "max": 160,
+    "colors": [
+      "#00b500",
+      "#e6e600",
+      "#ca3838"
+    ],
+    "seg1": "135",
+    "seg2": "140",
+    "diff": false,
+    "className": "",
+    "wires": [],
+    "z": "tab_pks",
+    "x": 640,
+    "y": 300
+  },
+  {
+    "id": "gauge_temp-02",
+    "type": "ui_gauge",
+    "name": "temp-02",
+    "group": "g_gauge",
+    "order": 6,
+    "width": 3,
+    "height": 3,
+    "gtype": "gage",
+    "title": "temp-02",
+    "label": "°C",
+    "format": "{{value | number:1}}",
+    "min": 100,
+    "max": 160,
+    "colors": [
+      "#00b500",
+      "#e6e600",
+      "#ca3838"
+    ],
+    "seg1": "135",
+    "seg2": "140",
+    "diff": false,
+    "className": "",
+    "wires": [],
+    "z": "tab_pks",
+    "x": 640,
+    "y": 340
+  },
+  {
+    "id": "gauge_press-01",
+    "type": "ui_gauge",
+    "name": "press-01",
+    "group": "g_gauge",
+    "order": 7,
+    "width": 3,
+    "height": 3,
+    "gtype": "gage",
+    "title": "press-01",
+    "label": "bar",
+    "format": "{{value | number:1}}",
+    "min": 0,
+    "max": 4,
+    "colors": [
+      "#00b500",
+      "#e6e600",
+      "#ca3838"
+    ],
+    "seg1": "3",
+    "seg2": "3.3",
+    "diff": false,
+    "className": "",
+    "wires": [],
+    "z": "tab_pks",
+    "x": 640,
+    "y": 380
+  },
+  {
+    "id": "gauge_press-02",
+    "type": "ui_gauge",
+    "name": "press-02",
+    "group": "g_gauge",
+    "order": 8,
+    "width": 3,
+    "height": 3,
+    "gtype": "gage",
+    "title": "press-02",
+    "label": "bar",
+    "format": "{{value | number:1}}",
+    "min": 0,
+    "max": 4,
+    "colors": [
+      "#00b500",
+      "#e6e600",
+      "#ca3838"
+    ],
+    "seg1": "3",
+    "seg2": "3.3",
+    "diff": false,
+    "className": "",
+    "wires": [],
+    "z": "tab_pks",
+    "x": 640,
+    "y": 420
+  },
+  {
+    "id": "gauge_weight-01",
+    "type": "ui_gauge",
+    "name": "weight-01",
+    "group": "g_gauge",
+    "order": 9,
+    "width": 3,
+    "height": 3,
+    "gtype": "gage",
+    "title": "weight-01",
+    "label": "kg",
+    "format": "{{value | number:1}}",
+    "min": 0,
+    "max": 3500,
+    "colors": [
+      "#00b500",
+      "#e6e600",
+      "#ca3838"
+    ],
+    "seg1": "",
+    "seg2": "",
+    "diff": false,
+    "className": "",
+    "wires": [],
+    "z": "tab_pks",
+    "x": 640,
+    "y": 460
+  },
+  {
+    "id": "gauge_weight-02",
+    "type": "ui_gauge",
+    "name": "weight-02",
+    "group": "g_gauge",
+    "order": 10,
+    "width": 3,
+    "height": 3,
+    "gtype": "gage",
+    "title": "weight-02",
+    "label": "kg",
+    "format": "{{value | number:1}}",
+    "min": 0,
+    "max": 3500,
+    "colors": [
+      "#00b500",
+      "#e6e600",
+      "#ca3838"
+    ],
+    "seg1": "",
+    "seg2": "",
+    "diff": false,
+    "className": "",
+    "wires": [],
+    "z": "tab_pks",
+    "x": 640,
+    "y": 500
+  },
+  {
+    "id": "gauge_level-01",
+    "type": "ui_gauge",
+    "name": "level-01",
+    "group": "g_gauge",
+    "order": 11,
+    "width": 3,
+    "height": 3,
+    "gtype": "gage",
+    "title": "level-01",
+    "label": "%",
+    "format": "{{value | number:1}}",
+    "min": 0,
+    "max": 100,
+    "colors": [
+      "#00b500",
+      "#e6e600",
+      "#ca3838"
+    ],
+    "seg1": "90",
+    "seg2": "95",
+    "diff": false,
+    "className": "",
+    "wires": [],
+    "z": "tab_pks",
+    "x": 640,
+    "y": 540
+  },
+  {
+    "id": "gauge_level-02",
+    "type": "ui_gauge",
+    "name": "level-02",
+    "group": "g_gauge",
+    "order": 12,
+    "width": 3,
+    "height": 3,
+    "gtype": "gage",
+    "title": "level-02",
+    "label": "%",
+    "format": "{{value | number:1}}",
+    "min": 0,
+    "max": 100,
+    "colors": [
+      "#00b500",
+      "#e6e600",
+      "#ca3838"
+    ],
+    "seg1": "90",
+    "seg2": "95",
+    "diff": false,
+    "className": "",
+    "wires": [],
+    "z": "tab_pks",
+    "x": 640,
+    "y": 580
+  },
+  {
+    "id": "inj_online",
+    "type": "inject",
+    "name": "tiap 5 detik",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "5",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "2",
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "wires": [
+      [
+        "f_online"
+      ]
+    ],
+    "z": "tab_pks",
+    "x": 130,
+    "y": 700
+  },
+  {
+    "id": "f_online",
+    "type": "function",
+    "name": "Status online/offline",
+    "func": "const DEV = [[\"temp-01\", \"sterilizer\", \"temperature\"], [\"temp-02\", \"sterilizer\", \"temperature\"], [\"press-01\", \"sterilizer\", \"pressure\"], [\"press-02\", \"sterilizer\", \"pressure\"], [\"weight-01\", \"conveyor\", \"weight\"], [\"weight-02\", \"conveyor\", \"weight\"], [\"level-01\", \"cpo_tank\", \"level\"], [\"level-02\", \"cpo_tank\", \"level\"]];\nconst seen = flow.get('lastSeen') || {};\nconst now = Date.now();\nlet h = '<table style=\"width:100%;font-size:12px;border-collapse:collapse\"><tr style=\"text-align:left\"><th>Perangkat</th><th>Lokasi</th><th>Status</th><th>Terakhir</th><th>Nilai</th></tr>';\nDEV.forEach(d => {\n  const s = seen[d[0]];\n  const age = s ? (now - s.ts) : null;\n  const on = s && age < 10000;\n  h += '<tr style=\"border-top:1px solid #ddd\"><td>' + d[0] + '</td><td>' + d[1] + '</td><td style=\"font-weight:bold;color:' + (on ? '#2e7d32' : '#c62828') + '\">' +\n    (on ? 'ONLINE' : 'OFFLINE') + '</td><td>' + (s ? Math.round(age / 1000) + ' dtk lalu' : '-') + '</td><td>' + (s ? s.value + ' ' + (s.unit || '') : '-') + '</td></tr>';\n});\nh += '</table>';\nreturn { payload: h };\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "wires": [
+      [
+        "ui_dev"
+      ]
+    ],
+    "z": "tab_pks",
+    "x": 340,
+    "y": 700
+  },
+  {
+    "id": "ui_dev",
+    "type": "ui_template",
+    "name": "Tabel perangkat",
+    "group": "g_dev",
+    "order": 13,
+    "width": 6,
+    "height": 9,
+    "format": "<div ng-bind-html=\"msg.payload | trusted\"></div>",
+    "storeOutMessages": true,
+    "fwdInMessages": true,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "wires": [
+      []
+    ],
+    "z": "tab_pks",
+    "x": 640,
+    "y": 700
+  },
+  {
+    "id": "c2",
+    "type": "comment",
+    "name": "Flow 2 - Aturan threshold (F5) -> alert (InfluxDB + dashboard) + perintah otomatis",
+    "info": "",
+    "wires": [],
+    "z": "tab_pks",
+    "x": 330,
+    "y": 780
+  },
+  {
+    "id": "f_rules",
+    "type": "function",
+    "name": "Aturan threshold",
+    "func": "// Mesin aturan threshold (F5) + aksi otomatis ke aktuator (F6 mode otomatis).\n// Hysteresis + hold time: alert 'triggered' hanya saat transisi normal->langgar; 'resolved' saat kembali normal\n// DAN sudah bertahan minimal 'hold' ms (mencegah katup buka-tutup berulang / chattering).\nconst RULES = [\n  { id: 'R1_TEMP_HIGH', sensor: 'temperature', sev: 'critical', trig: v => v > 135, clr: v => v <= 132, hold: 20000,\n    thr: '> 135 C', text: 'Suhu sterilizer melebihi 135 C',\n    on: [['steam_valve', 'OFF'], ['cooling_pump', 'ON']], off: [['steam_valve', 'ON'], ['cooling_pump', 'OFF']] },\n  { id: 'R2_PRESS_HIGH', sensor: 'pressure', sev: 'critical', trig: v => v > 3.0, clr: v => v <= 2.9, hold: 20000,\n    thr: '> 3.0 bar', text: 'Tekanan sterilizer di atas 3,0 bar',\n    on: [['steam_valve', 'OFF'], ['alarm', 'ON']], off: [['steam_valve', 'ON'], ['alarm', 'OFF']] },\n  { id: 'R3_PRESS_LOW', sensor: 'pressure', sev: 'warning', trig: v => v < 2.5, clr: v => v >= 2.6,\n    thr: '< 2.5 bar', text: 'Tekanan sterilizer di bawah 2,5 bar', on: [], off: [] },\n  { id: 'R4_LEVEL_HIGH', sensor: 'level', sev: 'critical', trig: v => v > 90, clr: v => v <= 88,\n    thr: '> 90 %', text: 'Level tangki CPO melebihi 90 %', on: [['alarm', 'ON']], off: [['alarm', 'OFF']] }\n];\nconst d = msg.payload;\nconst active = flow.get('activeAlerts') || {};\nconst act = flow.get('act') || {};\nconst auto = flow.get('autoMode') !== false;\nconst alerts = [];\nconst cmds = [];\nconst heldByOther = (actuator, exceptKey) => Object.keys(active).some(k => {\n  if (k === exceptKey) { return false; }\n  const r = RULES.find(x => x.id === k.split('|')[0]);\n  return r && r.on.some(a => a[0] === actuator);\n});\nconst pushCmd = (a, state, rule) => {\n  if (!auto) { return; }\n  if (act[a] && act[a].state === state) { return; }\n  cmds.push({ topic: 'pks/cmd/' + a, qos: 1, retain: false,\n    payload: { command: state, source: 'auto', reason: rule.id, timestamp: new Date().toISOString() } });\n};\nfor (const r of RULES) {\n  if (r.sensor !== d.sensor) { continue; }\n  const key = r.id + '|' + d.device_id;\n  const isActive = !!active[key];\n  if (!isActive && r.trig(d.value)) {\n    active[key] = Date.now();\n    alerts.push({ payload: { rule: r.id, device_id: d.device_id, severity: r.sev, state: 'triggered', value: d.value,\n      threshold: r.thr, message: r.text + ((auto || !r.on.length) ? '' : ' (mode manual: aksi otomatis ditahan)'), ts: Date.now() } });\n    r.on.forEach(x => pushCmd(x[0], x[1], r));\n  } else if (isActive && r.clr(d.value) && (Date.now() - active[key] >= (r.hold || 0))) {\n    delete active[key];\n    alerts.push({ payload: { rule: r.id, device_id: d.device_id, severity: 'info', state: 'resolved', value: d.value,\n      threshold: r.thr, message: r.id + ' kembali normal', ts: Date.now() } });\n    r.off.forEach(x => { if (!heldByOther(x[0], key)) { pushCmd(x[0], x[1], r); } });\n  }\n}\nflow.set('activeAlerts', active);\nreturn [alerts, cmds];\n",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "wires": [
+      [
+        "f_alert_influx",
+        "f_alert_html"
+      ],
+      [
+        "out_cmd"
+      ]
+    ],
+    "z": "tab_pks",
+    "x": 340,
+    "y": 840
+  },
+  {
+    "id": "f_alert_influx",
+    "type": "function",
+    "name": "Alert -> Influx (pks_events)",
+    "func": "const influxMsg = (bucket, line) => ({\n  url: 'http://influxdb:8086/api/v2/write?org=pks&bucket=' + bucket + '&precision=ms',\n  headers: { 'Authorization': 'Token ' + (env.get('INFLUX_TOKEN') || ''), 'Content-Type': 'text/plain; charset=utf-8' },\n  payload: line\n});\nconst esc = s => String(s).replace(/([ ,=])/g, '\\\\$1');\nconst q = s => '\"' + String(s).replace(/\\\\/g, '\\\\\\\\').replace(/\"/g, '\\\\\"') + '\"';\n\nconst a = msg.payload;\nconst line = 'alert_event,rule=' + esc(a.rule) + ',device_id=' + esc(a.device_id) + ',severity=' + a.severity +\n  ',state=' + a.state + ' value=' + a.value + ',threshold=' + q(a.threshold) + ',message=' + q(a.message) + ' ' + a.ts;\nreturn influxMsg('pks_events', line);\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "wires": [
+      [
+        "http_influx"
+      ]
+    ],
+    "z": "tab_pks",
+    "x": 640,
+    "y": 800
+  },
+  {
+    "id": "f_alert_html",
+    "type": "function",
+    "name": "Alert -> daftar dashboard",
+    "func": "const list = flow.get('alertList') || [];\nlist.unshift(msg.payload);\nif (list.length > 15) { list.length = 15; }\nflow.set('alertList', list);\nconst col = { critical: '#c62828', warning: '#ef6c00', info: '#2e7d32' };\nlet h = '<table style=\"width:100%;font-size:12px;border-collapse:collapse\"><tr style=\"text-align:left\"><th>Waktu</th><th>Level</th><th>Status</th><th>Perangkat</th><th>Nilai</th><th>Pesan</th></tr>';\nlist.forEach(a => {\n  const t = new Date(a.ts).toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta' });\n  h += '<tr style=\"border-top:1px solid #ddd\"><td>' + t + '</td><td style=\"color:' + col[a.severity] + ';font-weight:bold\">' + a.severity +\n    '</td><td>' + a.state + '</td><td>' + a.device_id + '</td><td>' + a.value + '</td><td>' + a.message + '</td></tr>';\n});\nh += '</table>';\nreturn { payload: h };\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "wires": [
+      [
+        "ui_alerts"
+      ]
+    ],
+    "z": "tab_pks",
+    "x": 640,
+    "y": 860
+  },
+  {
+    "id": "ui_alerts",
+    "type": "ui_template",
+    "name": "Daftar alert",
+    "group": "g_alert",
+    "order": 14,
+    "width": 12,
+    "height": 7,
+    "format": "<div ng-bind-html=\"msg.payload | trusted\"></div>",
+    "storeOutMessages": true,
+    "fwdInMessages": true,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "wires": [
+      []
+    ],
+    "z": "tab_pks",
+    "x": 920,
+    "y": 860
+  },
+  {
+    "id": "http_influx",
+    "type": "http request",
+    "name": "Tulis ke InfluxDB",
+    "method": "POST",
+    "ret": "txt",
+    "paytoqs": "ignore",
+    "url": "",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": false,
+    "headers": [],
+    "wires": [
+      [
+        "dbg_influx"
+      ]
+    ],
+    "z": "tab_pks",
+    "x": 920,
+    "y": 800
+  },
+  {
+    "id": "dbg_influx",
+    "type": "debug",
+    "name": "Hasil tulis Influx (statusCode)",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "statusCode",
+    "targetType": "msg",
+    "statusVal": "statusCode",
+    "statusType": "msg",
+    "wires": [],
+    "z": "tab_pks",
+    "x": 1170,
+    "y": 800
+  },
+  {
+    "id": "c3",
+    "type": "comment",
+    "name": "Flow 3 - Aktuator virtual: perintah pks/cmd/# -> status pks/status/# (retained)",
+    "info": "",
+    "wires": [],
+    "z": "tab_pks",
+    "x": 330,
+    "y": 940
+  },
+  {
+    "id": "in_cmd",
+    "type": "mqtt in",
+    "name": "pks/cmd/+",
+    "topic": "pks/cmd/+",
+    "qos": "1",
+    "datatype": "json",
+    "broker": "broker",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "wires": [
+      [
+        "f_actuator"
+      ]
+    ],
+    "z": "tab_pks",
+    "x": 130,
+    "y": 1000
+  },
+  {
+    "id": "f_actuator",
+    "type": "function",
+    "name": "Aktuator virtual",
+    "func": "const influxMsg = (bucket, line) => ({\n  url: 'http://influxdb:8086/api/v2/write?org=pks&bucket=' + bucket + '&precision=ms',\n  headers: { 'Authorization': 'Token ' + (env.get('INFLUX_TOKEN') || ''), 'Content-Type': 'text/plain; charset=utf-8' },\n  payload: line\n});\nconst esc = s => String(s).replace(/([ ,=])/g, '\\\\$1');\nconst q = s => '\"' + String(s).replace(/\\\\/g, '\\\\\\\\').replace(/\"/g, '\\\\\"') + '\"';\n\n// Aktuator virtual: terima perintah (otomatis/manual), ubah state, publikasikan status (retained).\nconst names = ['steam_valve', 'cooling_pump', 'alarm'];\nconst name = msg.topic.split('/')[2];\nif (!names.includes(name)) { return null; }\nlet c = msg.payload;\nif (typeof c === 'string') { try { c = JSON.parse(c); } catch (e) { return null; } }\nif (!c || !c.command) { return null; }\nconst act = flow.get('act') || {\n  steam_valve: { state: 'ON', setpoint: 100 }, cooling_pump: { state: 'OFF' }, alarm: { state: 'OFF' } };\nconst cur = act[name] || { state: 'OFF' };\nif (c.command === 'ON' || c.command === 'OFF') {\n  cur.state = c.command;\n} else if (c.command === 'SETPOINT' && name === 'steam_valve' && typeof c.value === 'number') {\n  cur.setpoint = Math.max(0, Math.min(100, c.value));\n} else { return null; }\ncur.source = c.source || 'manual';\ncur.reason = c.reason || '';\nact[name] = cur;\nflow.set('act', act);\nconst status = { topic: 'pks/status/' + name, qos: 1, retain: true,\n  payload: { actuator: name, state: cur.state, setpoint: name === 'steam_valve' ? cur.setpoint : undefined,\n             source: cur.source, reason: cur.reason, timestamp: new Date().toISOString() } };\nconst line = 'actuator_event,actuator=' + esc(name) + ',source=' + esc(cur.source) + ',state=' + cur.state +\n  ' setpoint=' + (cur.setpoint === undefined ? 0 : cur.setpoint) + ',reason=' + q(cur.reason) + ' ' + Date.now();\nreturn [status, influxMsg('pks_events', line)];\n",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "wires": [
+      [
+        "out_status"
+      ],
+      [
+        "http_influx"
+      ]
+    ],
+    "z": "tab_pks",
+    "x": 340,
+    "y": 1000
+  },
+  {
+    "id": "out_status",
+    "type": "mqtt out",
+    "name": "pks/status/#",
+    "topic": "",
+    "qos": "",
+    "retain": "",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "broker",
+    "wires": [],
+    "z": "tab_pks",
+    "x": 640,
+    "y": 1000
+  },
+  {
+    "id": "out_cmd",
+    "type": "mqtt out",
+    "name": "pks/cmd/#",
+    "topic": "",
+    "qos": "",
+    "retain": "",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "broker",
+    "wires": [],
+    "z": "tab_pks",
+    "x": 640,
+    "y": 1060
+  },
+  {
+    "id": "c4",
+    "type": "comment",
+    "name": "Flow 4 - Tampilan status aktuator, kontrol manual, mode AUTO/MANUAL, inisialisasi",
+    "info": "",
+    "wires": [],
+    "z": "tab_pks",
+    "x": 330,
+    "y": 1120
+  },
+  {
+    "id": "in_status",
+    "type": "mqtt in",
+    "name": "pks/status/+",
+    "topic": "pks/status/+",
+    "qos": "1",
+    "datatype": "json",
+    "broker": "broker",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "wires": [
+      [
+        "f_status_view"
+      ]
+    ],
+    "z": "tab_pks",
+    "x": 130,
+    "y": 1180
+  },
+  {
+    "id": "f_status_view",
+    "type": "function",
+    "name": "Tampilan status + sinkron switch",
+    "func": "const NAMES = ['steam_valve', 'cooling_pump', 'alarm'];\nconst LABEL = { steam_valve: 'Katup uap sterilizer', cooling_pump: 'Pompa pendingin', alarm: 'Alarm' };\nlet p = msg.payload;\nif (typeof p === 'string') { try { p = JSON.parse(p); } catch (e) { return null; } }\nif (!p || !p.actuator) { return null; }\nconst view = flow.get('statusView') || {};\nview[p.actuator] = p;\nflow.set('statusView', view);\nlet h = '<table style=\"width:100%;font-size:13px;border-collapse:collapse\"><tr style=\"text-align:left\"><th>Aktuator</th><th>Status</th><th>Sumber</th><th>Alasan</th></tr>';\nNAMES.forEach(n => {\n  const s = view[n];\n  if (!s) { h += '<tr><td>' + LABEL[n] + '</td><td colspan=\"3\">-</td></tr>'; return; }\n  const on = s.state === 'ON';\n  let txt;\n  if (n === 'steam_valve') { txt = on ? 'TERBUKA (' + s.setpoint + '%)' : 'TERTUTUP'; } else { txt = on ? 'MENYALA' : 'MATI'; }\n  const col = (n === 'alarm' && on) ? '#c62828' : (on ? '#2e7d32' : '#757575');\n  h += '<tr style=\"border-top:1px solid #ddd\"><td>' + LABEL[n] + '</td><td style=\"color:' + col + ';font-weight:bold\">' + txt +\n    '</td><td>' + (s.source || '') + '</td><td>' + (s.reason || '') + '</td></tr>';\n});\nh += '</table>';\nconst out = [{ payload: h }, null];\nif (p.actuator === 'steam_valve' && typeof p.setpoint === 'number') { out[1] = { payload: p.setpoint }; }\nreturn out;\n",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "wires": [
+      [
+        "ui_actstatus"
+      ],
+      [
+        "sl_valve"
+      ]
+    ],
+    "z": "tab_pks",
+    "x": 340,
+    "y": 1180
+  },
+  {
+    "id": "ui_actstatus",
+    "type": "ui_template",
+    "name": "Status aktuator",
+    "group": "g_act",
+    "order": 15,
+    "width": 6,
+    "height": 4,
+    "format": "<div ng-bind-html=\"msg.payload | trusted\"></div>",
+    "storeOutMessages": true,
+    "fwdInMessages": true,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "wires": [
+      []
+    ],
+    "z": "tab_pks",
+    "x": 640,
+    "y": 1180
+  },
+  {
+    "id": "f_manual",
+    "type": "function",
+    "name": "Perintah manual",
+    "func": "// Dashboard (switch/slider) -> perintah MQTT. msg.topic = nama aktuator.\nlet c;\nif (typeof msg.payload === 'boolean') { c = { command: msg.payload ? 'ON' : 'OFF' }; }\nelse if (typeof msg.payload === 'number') { c = { command: 'SETPOINT', value: msg.payload }; }\nelse { return null; }\nc.source = 'manual';\nc.reason = 'dashboard';\nc.timestamp = new Date().toISOString();\nreturn { topic: 'pks/cmd/' + msg.topic, qos: 1, retain: false, payload: c };\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "wires": [
+      [
+        "out_cmd"
+      ]
+    ],
+    "z": "tab_pks",
+    "x": 640,
+    "y": 1300
+  },
+  {
+    "id": "ui_modetxt",
+    "type": "ui_template",
+    "name": "Mode kendali",
+    "group": "g_ctrl",
+    "order": 16,
+    "width": 12,
+    "height": 1,
+    "format": "<div ng-bind-html=\"msg.payload | trusted\"></div>",
+    "storeOutMessages": true,
+    "fwdInMessages": true,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "wires": [
+      []
+    ],
+    "z": "tab_pks",
+    "x": 640,
+    "y": 1640
+  },
+  {
+    "id": "btn_steam_valve_on",
+    "type": "ui_button",
+    "name": "Buka katup uap",
+    "group": "g_ctrl",
+    "order": 17,
+    "width": 3,
+    "height": 1,
+    "passthru": false,
+    "label": "Buka katup uap",
+    "tooltip": "",
+    "color": "#ffffff",
+    "bgcolor": "#2e7d32",
+    "className": "",
+    "icon": "",
+    "payload": "true",
+    "payloadType": "bool",
+    "topic": "steam_valve",
+    "topicType": "str",
+    "wires": [
+      [
+        "f_manual"
+      ]
+    ],
+    "z": "tab_pks",
+    "x": 340,
+    "y": 1300
+  },
+  {
+    "id": "btn_steam_valve_off",
+    "type": "ui_button",
+    "name": "Tutup katup uap",
+    "group": "g_ctrl",
+    "order": 18,
+    "width": 3,
+    "height": 1,
+    "passthru": false,
+    "label": "Tutup katup uap",
+    "tooltip": "",
+    "color": "#ffffff",
+    "bgcolor": "#c62828",
+    "className": "",
+    "icon": "",
+    "payload": "false",
+    "payloadType": "bool",
+    "topic": "steam_valve",
+    "topicType": "str",
+    "wires": [
+      [
+        "f_manual"
+      ]
+    ],
+    "z": "tab_pks",
+    "x": 340,
+    "y": 1340
+  },
+  {
+    "id": "btn_cooling_pump_on",
+    "type": "ui_button",
+    "name": "Nyalakan pompa",
+    "group": "g_ctrl",
+    "order": 19,
+    "width": 3,
+    "height": 1,
+    "passthru": false,
+    "label": "Nyalakan pompa",
+    "tooltip": "",
+    "color": "#ffffff",
+    "bgcolor": "#2e7d32",
+    "className": "",
+    "icon": "",
+    "payload": "true",
+    "payloadType": "bool",
+    "topic": "cooling_pump",
+    "topicType": "str",
+    "wires": [
+      [
+        "f_manual"
+      ]
+    ],
+    "z": "tab_pks",
+    "x": 340,
+    "y": 1380
+  },
+  {
+    "id": "btn_cooling_pump_off",
+    "type": "ui_button",
+    "name": "Matikan pompa",
+    "group": "g_ctrl",
+    "order": 20,
+    "width": 3,
+    "height": 1,
+    "passthru": false,
+    "label": "Matikan pompa",
+    "tooltip": "",
+    "color": "#ffffff",
+    "bgcolor": "#c62828",
+    "className": "",
+    "icon": "",
+    "payload": "false",
+    "payloadType": "bool",
+    "topic": "cooling_pump",
+    "topicType": "str",
+    "wires": [
+      [
+        "f_manual"
+      ]
+    ],
+    "z": "tab_pks",
+    "x": 340,
+    "y": 1420
+  },
+  {
+    "id": "btn_alarm_on",
+    "type": "ui_button",
+    "name": "Nyalakan alarm",
+    "group": "g_ctrl",
+    "order": 21,
+    "width": 3,
+    "height": 1,
+    "passthru": false,
+    "label": "Nyalakan alarm",
+    "tooltip": "",
+    "color": "#ffffff",
+    "bgcolor": "#2e7d32",
+    "className": "",
+    "icon": "",
+    "payload": "true",
+    "payloadType": "bool",
+    "topic": "alarm",
+    "topicType": "str",
+    "wires": [
+      [
+        "f_manual"
+      ]
+    ],
+    "z": "tab_pks",
+    "x": 340,
+    "y": 1460
+  },
+  {
+    "id": "btn_alarm_off",
+    "type": "ui_button",
+    "name": "Matikan alarm",
+    "group": "g_ctrl",
+    "order": 22,
+    "width": 3,
+    "height": 1,
+    "passthru": false,
+    "label": "Matikan alarm",
+    "tooltip": "",
+    "color": "#ffffff",
+    "bgcolor": "#c62828",
+    "className": "",
+    "icon": "",
+    "payload": "false",
+    "payloadType": "bool",
+    "topic": "alarm",
+    "topicType": "str",
+    "wires": [
+      [
+        "f_manual"
+      ]
+    ],
+    "z": "tab_pks",
+    "x": 340,
+    "y": 1500
+  },
+  {
+    "id": "f_mode",
+    "type": "function",
+    "name": "Set mode",
+    "func": "const on = !!msg.payload;\nflow.set('autoMode', on);\nnode.status({ fill: on ? 'green' : 'yellow', shape: 'dot', text: on ? 'AUTO' : 'MANUAL' });\nreturn { payload: on\n  ? '<b>Mode kendali: <span style=\"color:#2e7d32\">OTOMATIS</span></b> (aturan F5 mengendalikan aktuator)'\n  : '<b>Mode kendali: <span style=\"color:#ef6c00\">MANUAL</span></b> (aturan hanya mencatat alert; aktuator dikendalikan tombol)' };\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "wires": [
+      [
+        "ui_modetxt"
+      ]
+    ],
+    "z": "tab_pks",
+    "x": 640,
+    "y": 1580
+  },
+  {
+    "id": "btn_mode_auto",
+    "type": "ui_button",
+    "name": "Mode OTOMATIS",
+    "group": "g_ctrl",
+    "order": 23,
+    "width": 3,
+    "height": 1,
+    "passthru": false,
+    "label": "Mode OTOMATIS",
+    "tooltip": "",
+    "color": "#ffffff",
+    "bgcolor": "#1565c0",
+    "className": "",
+    "icon": "",
+    "payload": "true",
+    "payloadType": "bool",
+    "topic": "mode",
+    "topicType": "str",
+    "wires": [
+      [
+        "f_mode"
+      ]
+    ],
+    "z": "tab_pks",
+    "x": 340,
+    "y": 1560
+  },
+  {
+    "id": "btn_mode_manual",
+    "type": "ui_button",
+    "name": "Mode MANUAL",
+    "group": "g_ctrl",
+    "order": 24,
+    "width": 3,
+    "height": 1,
+    "passthru": false,
+    "label": "Mode MANUAL",
+    "tooltip": "",
+    "color": "#ffffff",
+    "bgcolor": "#ef6c00",
+    "className": "",
+    "icon": "",
+    "payload": "false",
+    "payloadType": "bool",
+    "topic": "mode",
+    "topicType": "str",
+    "wires": [
+      [
+        "f_mode"
+      ]
+    ],
+    "z": "tab_pks",
+    "x": 340,
+    "y": 1600
+  },
+  {
+    "id": "sl_valve",
+    "type": "ui_slider",
+    "name": "Setpoint katup uap",
+    "label": "Bukaan katup uap (%)",
+    "tooltip": "",
+    "group": "g_ctrl",
+    "order": 25,
+    "width": 12,
+    "height": 1,
+    "passthru": false,
+    "outs": "end",
+    "topic": "steam_valve",
+    "topicType": "str",
+    "min": 0,
+    "max": 100,
+    "step": 5,
+    "className": "",
+    "wires": [
+      [
+        "f_manual"
+      ]
+    ],
+    "z": "tab_pks",
+    "x": 340,
+    "y": 1460
+  },
+  {
+    "id": "inj_init",
+    "type": "inject",
+    "name": "inisialisasi saat start",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "3",
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "wires": [
+      [
+        "f_init"
+      ]
+    ],
+    "z": "tab_pks",
+    "x": 130,
+    "y": 1600
+  },
+  {
+    "id": "f_init",
+    "type": "function",
+    "name": "Init aktuator + mode",
+    "func": "// Inisialisasi state saat deploy/start: aktuator default, mode otomatis, status retained.\nconst act = {\n  steam_valve: { state: 'ON', setpoint: 100, source: 'init', reason: '' },\n  cooling_pump: { state: 'OFF', source: 'init', reason: '' },\n  alarm: { state: 'OFF', source: 'init', reason: '' } };\nflow.set('act', act);\nflow.set('autoMode', true);\nflow.set('activeAlerts', {});\nconst msgs = Object.keys(act).map(n => ({ topic: 'pks/status/' + n, qos: 1, retain: true,\n  payload: { actuator: n, state: act[n].state, setpoint: n === 'steam_valve' ? 100 : undefined,\n             source: 'init', reason: '', timestamp: new Date().toISOString() } }));\nreturn [msgs, { payload: true }];\n",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "wires": [
+      [
+        "out_status"
+      ],
+      [
+        "f_mode"
+      ]
+    ],
+    "z": "tab_pks",
+    "x": 340,
+    "y": 1600
+  }
+]
